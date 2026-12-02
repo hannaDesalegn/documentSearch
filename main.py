@@ -12,6 +12,13 @@ DOCUMENTS_DIR = Path(__file__).parent / "documents"
 FLAGS = {"--semantic", "--answer"}
 
 
+def find_unknown_flags(arguments: list[str]) -> list[str]:
+    """Return any --switch the program does not understand."""
+    # Without this check a typo like "--semantc" is silently treated as part
+    # of the question, and the user gets keyword results without noticing.
+    return [word for word in arguments if word.startswith("--") and word not in FLAGS]
+
+
 def get_text_files(documents_dir: Path) -> list[Path]:
     return sorted(documents_dir.glob("*.txt"))
 
@@ -127,6 +134,12 @@ def print_answer(
 
 if __name__ == "__main__":
     arguments = sys.argv[1:]
+
+    unknown_flags = find_unknown_flags(arguments)
+    if unknown_flags:
+        print(f"Unknown option: {', '.join(unknown_flags)}")
+        print(f"Known options: {', '.join(sorted(FLAGS))}")
+        sys.exit(2)
 
     # Pull the flags out wherever they appear, so they can be written before
     # or after the question. Everything left over is the question itself,

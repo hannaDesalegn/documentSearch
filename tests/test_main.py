@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from main import get_text_files, print_documents
+from main import find_unknown_flags, get_text_files, print_documents
 
 
 class DocumentLoaderTests(unittest.TestCase):
@@ -27,6 +27,14 @@ class DocumentLoaderTests(unittest.TestCase):
                 print_documents(documents_dir)
 
             self.assertEqual("No .txt files found in documents/\n", output.getvalue())
+
+class FlagTests(unittest.TestCase):
+    def test_reports_misspelled_flag(self) -> None:
+        self.assertEqual(["--semantc"], find_unknown_flags(["--semantc", "car"]))
+
+    def test_known_flags_are_not_reported(self) -> None:
+        self.assertEqual([], find_unknown_flags(["--semantic", "--answer", "car"]))
+
 
 
 if __name__ == "__main__":
