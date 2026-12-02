@@ -35,7 +35,10 @@ def score_chunk(question: str, chunk: str) -> int:
     """Count how often the question's meaningful words appear in the chunk."""
     # Only the question is filtered. The chunk can keep every word, because
     # the score only ever counts words the question actually asked about.
-    question_words = remove_stop_words(tokenize(question))
+    #
+    # dict.fromkeys drops repeated question words while keeping their order,
+    # so typing "search search" does not count every match twice.
+    question_words = list(dict.fromkeys(remove_stop_words(tokenize(question))))
     chunk_words = tokenize(chunk)
 
     # Add up one count per question word. A chunk that uses a question word

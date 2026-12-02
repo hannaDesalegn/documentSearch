@@ -22,6 +22,9 @@ class ScoreChunkTests(unittest.TestCase):
     def test_ignores_common_stop_words(self) -> None:
         self.assertEqual(0, score_chunk("the and a", "the cat and a hat"))
 
+    def test_repeated_question_word_is_counted_once(self) -> None:
+        self.assertEqual(2, score_chunk("chunk chunk", "chunk and chunk"))
+
     def test_unmatched_question_scores_zero(self) -> None:
         self.assertEqual(0, score_chunk("embeddings", "keyword search only"))
 
