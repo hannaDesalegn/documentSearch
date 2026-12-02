@@ -8,6 +8,12 @@ def chunk_text(text: str, chunk_size: int = 200) -> list[str]:
     #   - documents are full of newlines, and we want words, not lines
     #   - "" and "   " both become [], so empty input produces zero chunks
     #     instead of one chunk containing an empty string
+    # A size of 0 would make range() below raise a confusing error, and a
+    # negative size would quietly return no chunks at all. Failing loudly with
+    # a clear message is better than either.
+    if chunk_size < 1:
+        raise ValueError(f"chunk_size must be at least 1, got {chunk_size}")
+
     words = text.split()
 
     chunks = []

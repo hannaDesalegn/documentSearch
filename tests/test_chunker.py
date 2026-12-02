@@ -14,6 +14,10 @@ class ChunkTextTests(unittest.TestCase):
         self.assertEqual(200, len(chunks[1].split()))
         self.assertEqual(50, len(chunks[2].split()))
 
+    def test_rejects_chunk_size_below_one(self) -> None:
+        with self.assertRaises(ValueError):
+            chunk_text("some words", chunk_size=0)
+
     def test_empty_text_produces_no_chunks(self) -> None:
         self.assertEqual([], chunk_text(""))
 
