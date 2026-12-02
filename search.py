@@ -23,7 +23,11 @@ def tokenize(text: str) -> list[str]:
     # Both the question and the chunks go through this same function. That is
     # the important part: if the two sides are tokenized differently, words
     # that look identical on screen will silently fail to match.
-    return re.findall(r"[a-z0-9]+", text.lower())
+    #
+    # \w matches letters from every script, not only a to z, so words like
+    # "café" or Amharic text are kept whole instead of being cut apart.
+    # The underscore is also part of \w, so the split on "_" is done by hand.
+    return re.findall(r"[^\W_]+", text.lower())
 
 
 def remove_stop_words(words: list[str]) -> list[str]:

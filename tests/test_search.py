@@ -7,6 +7,9 @@ class TokenizeTests(unittest.TestCase):
     def test_lowercases_and_drops_punctuation(self) -> None:
         self.assertEqual(["a", "document"], tokenize("A Document."))
 
+    def test_keeps_letters_outside_a_to_z(self) -> None:
+        self.assertEqual(["café", "ሰላም"], tokenize("Café ሰላም!"))
+
     def test_empty_text_produces_no_words(self) -> None:
         self.assertEqual([], tokenize(""))
 
